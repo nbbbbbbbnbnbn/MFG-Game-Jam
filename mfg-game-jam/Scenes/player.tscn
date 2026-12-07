@@ -1,0 +1,36 @@
+[gd_scene load_steps=6 format=3 uid="uid://cwd2g1j1vrdiw"]
+
+[ext_resource type="Script" uid="uid://dl7e81uogvuq2" path="res://Scripts/player.gd" id="1_cvnsp"]
+[ext_resource type="Texture2D" uid="uid://cfjcqo0s3qhn0" path="res://icon.svg" id="1_v0iea"]
+[ext_resource type="Script" uid="uid://c0elrpc02rtg" path="res://Scripts/shotgun.gd" id="3_vgqql"]
+[ext_resource type="PackedScene" uid="uid://b7i5q5d1o3d5l" path="res://Scenes/pellet.tscn" id="4_fkybt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cvnsp"]
+
+[node name="Player" type="CharacterBody2D" groups=["Player"]]
+script = ExtResource("1_cvnsp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(5.4257503, 5.4257503)
+shape = SubResource("RectangleShape2D_cvnsp")
+
+[node name="BodySprite" type="Sprite2D" parent="."]
+texture = ExtResource("1_v0iea")
+
+[node name="Shotgun Pivot" type="Node2D" parent="."]
+script = ExtResource("3_vgqql")
+pellet_scene = ExtResource("4_fkybt")
+
+[node name="Muzzle" type="Marker2D" parent="Shotgun Pivot"]
+position = Vector2(160, 0)
+
+[node name="Shotgun Sprite" type="Sprite2D" parent="Shotgun Pivot"]
+position = Vector2(80.42199, 0)
+scale = Vector2(1.2253437, 0.37375182)
+texture = ExtResource("1_v0iea")
+
+[node name="CooldownTimer" type="Timer" parent="Shotgun Pivot"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position_smoothing_enabled = true
+position_smoothing_speed = 15.0

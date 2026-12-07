@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://b7i5q5d1o3d5l"]
+
+[ext_resource type="Script" uid="uid://b7gn85xhsb3vb" path="res://Scripts/pellet.gd" id="1_3383t"]
+[ext_resource type="Texture2D" uid="uid://cfjcqo0s3qhn0" path="res://icon.svg" id="2_w8cbf"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_10ex8"]
+
+[node name="Pellet" type="Area2D"]
+script = ExtResource("1_3383t")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 1.5707964
+scale = Vector2(3.7879207, 3.7879207)
+shape = SubResource("CapsuleShape2D_10ex8")
+
+[node name="Visual" type="Sprite2D" parent="."]
+scale = Vector2(0.7945288, 0.4510642)
+texture = ExtResource("2_w8cbf")
+
+[node name="LifeTimer" type="Timer" parent="."]
+wait_time = 0.25
+one_shot = true
+autostart = true

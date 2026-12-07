@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://c8nthheb4s3np"]
+
+[ext_resource type="PackedScene" uid="uid://cwd2g1j1vrdiw" path="res://Scenes/player.tscn" id="1_jjgbg"]
+[ext_resource type="Texture2D" uid="uid://cfjcqo0s3qhn0" path="res://icon.svg" id="2_bo1nx"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_bo1nx"]
+
+[node name="Main" type="Node2D"]
+
+[node name="Player" parent="." instance=ExtResource("1_jjgbg")]
+position = Vector2(73, 67)
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="."]
+z_index = -1
+scale = Vector2(12622.641, -12622.641)
+mesh = SubResource("QuadMesh_bo1nx")
+texture = ExtResource("2_bo1nx")
