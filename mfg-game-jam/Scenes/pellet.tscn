@@ -18,6 +18,6 @@ scale = Vector2(0.7945288, 0.4510642)
 texture = ExtResource("2_w8cbf")
 
 [node name="LifeTimer" type="Timer" parent="."]
-wait_time = 0.25
+wait_time = 0.45
 one_shot = true
 autostart = true

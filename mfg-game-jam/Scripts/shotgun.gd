@@ -6,6 +6,8 @@ extends Node2D
 @export var pellet_speed: float = 950.0
 @export var pellet_damage: float = 15.0
 @export var fire_cooldown: float = 0.45
+@export var max_ammo : int = 12
+@export var reload_cooldown: float = 1.25
 
 @export_group("Recoil+++")
 @export var recoil_force: float = 1250.0
@@ -21,6 +23,8 @@ var _sprite_rest_x: float = 0.0
 @onready var muzzle: Marker2D = $Muzzle
 @onready var gun_sprite: Node2D = $"Shotgun Sprite"
 
+var ammo = max_ammo
+var is_reloading = false
 
 func _ready() -> void:
 	if gun_sprite:
@@ -28,6 +32,9 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	if Input.is_action_just_pressed("reload"):
+		reload()
+	
 	if _cooldown_left > 0.0:
 		_cooldown_left = max(_cooldown_left - delta, 0.0)
 
@@ -41,8 +48,19 @@ func _process(delta: float) -> void:
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and _cooldown_left <= 0.0:
 		fire()
 
+func reload() -> void:
+	is_reloading = true
+	await get_tree().create_timer(reload_cooldown).timeout
+	is_reloading = false
+	ammo = max_ammo
 
 func fire() -> void:
+	if is_reloading:
+		return
+	if ammo <= 0:
+		reload()
+		return
+	ammo -= 1
 	_cooldown_left = fire_cooldown
 
 	var spawn_pos := muzzle.global_position if muzzle else global_position

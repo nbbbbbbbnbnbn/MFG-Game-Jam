@@ -1,9 +1,14 @@
-[gd_scene load_steps=4 format=3 uid="uid://c8nthheb4s3np"]
+[gd_scene load_steps=8 format=3 uid="uid://c8nthheb4s3np"]
 
 [ext_resource type="PackedScene" uid="uid://cwd2g1j1vrdiw" path="res://Scenes/player.tscn" id="1_jjgbg"]
 [ext_resource type="Texture2D" uid="uid://cfjcqo0s3qhn0" path="res://icon.svg" id="2_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://fk21pkeqmahf" path="res://Scenes/enemy.tscn" id="3_8gbba"]
+[ext_resource type="PackedScene" uid="uid://du5mnok0br0vn" path="res://Scenes/enemy_spawner.tscn" id="4_jjvhh"]
+[ext_resource type="Script" uid="uid://doalthgej2o6b" path="res://Scripts/hud.gd" id="5_kry3j"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_bo1nx"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_kry3j"]
 
 [node name="Main" type="Node2D"]
 
@@ -15,3 +20,49 @@ z_index = -1
 scale = Vector2(12622.641, -12622.641)
 mesh = SubResource("QuadMesh_bo1nx")
 texture = ExtResource("2_bo1nx")
+
+[node name="Enemy" parent="." instance=ExtResource("3_8gbba")]
+position = Vector2(1318, 1206)
+
+[node name="Enemy Spawner" parent="." instance=ExtResource("4_jjvhh")]
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("5_kry3j")
+
+[node name="AmmoLabel" type="Label" parent="HUD"]
+offset_left = 112.0
+offset_top = 921.99994
+offset_right = 215.0
+offset_bottom = 944.99994
+scale = Vector2(3.5670123, 3.5670123)
+text = "Ammo: 12/12"
+
+[node name="Ammo Mesh" type="MeshInstance2D" parent="HUD"]
+modulate = Color(0, 0, 0, 0.2509804)
+z_index = -1
+position = Vector2(311.375, 972.125)
+scale = Vector2(439.24997, 104.25003)
+mesh = SubResource("QuadMesh_kry3j")
+
+[node name="Time Left Mesh" type="MeshInstance2D" parent="HUD"]
+modulate = Color(0, 0, 0, 0.2509804)
+z_index = -1
+position = Vector2(971, 119.000046)
+scale = Vector2(323.1492, 101.217224)
+mesh = SubResource("QuadMesh_kry3j")
+
+[node name="ReloadBar" type="ProgressBar" parent="HUD"]
+offset_left = 95.0
+offset_top = 857.0
+offset_right = 529.0
+offset_bottom = 913.0
+value = 70.0
+show_percentage = false
+
+[node name="TimerLabel" type="Label" parent="HUD"]
+offset_left = 851.0
+offset_top = 82.0
+offset_right = 959.0
+offset_bottom = 105.0
+scale = Vector2(2.9697516, 2.9697516)
+text = "TIME   60"

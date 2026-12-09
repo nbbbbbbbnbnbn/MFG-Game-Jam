@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://fk21pkeqmahf"]
+
+[ext_resource type="Script" uid="uid://dyrtmps56v5rf" path="res://Scripts/enemy.gd" id="1_1f0kj"]
+[ext_resource type="Texture2D" uid="uid://cfjcqo0s3qhn0" path="res://icon.svg" id="2_afpow"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_287tu"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_0830c"]
+
+[node name="Enemy" type="CharacterBody2D" groups=["Enemy"]]
+scale = Vector2(0.692, 0.692)
+script = ExtResource("1_1f0kj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(4.7569733, 4.7569733)
+shape = SubResource("RectangleShape2D_287tu")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_afpow")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Sprite2D"]
+position = Vector2(-16.000002, -16)
+rotation = 0.4628077
+scale = Vector2(21.447042, 7.9060993)
+mesh = SubResource("QuadMesh_0830c")
+
+[node name="MeshInstance2D2" type="MeshInstance2D" parent="Sprite2D"]
+position = Vector2(17, -15)
+rotation = 2.6179938
+scale = Vector2(21.447042, 7.9060993)
+mesh = SubResource("QuadMesh_0830c")
