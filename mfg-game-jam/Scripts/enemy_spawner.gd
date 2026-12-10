@@ -16,7 +16,7 @@ func _ready() -> void:
 func _on_timer_timeout() -> void:
 	if not player:
 		return
-	timer.wait_time = randf_range(3, 6)
+	timer.wait_time = randf_range(2, 4)
 	var ene = enemy.instantiate()
 	var spawn_pos = player.global_position + Vector2.RIGHT.rotated(randf() * TAU) * 1500.0
 	ene.global_position = spawn_pos.clamp(arena_min, arena_max)

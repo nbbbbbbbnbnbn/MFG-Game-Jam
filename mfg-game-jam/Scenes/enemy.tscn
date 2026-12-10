@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://fk21pkeqmahf"]
+[gd_scene load_steps=7 format=3 uid="uid://fk21pkeqmahf"]
 
 [ext_resource type="Script" uid="uid://dyrtmps56v5rf" path="res://Scripts/enemy.gd" id="1_1f0kj"]
 [ext_resource type="Texture2D" uid="uid://cfjcqo0s3qhn0" path="res://icon.svg" id="2_afpow"]
@@ -9,12 +9,15 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1f0kj"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_afpow"]
+
 [node name="Enemy" type="CharacterBody2D" groups=["Enemy"]]
 scale = Vector2(0.692, 0.692)
 script = ExtResource("1_1f0kj")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-scale = Vector2(6.4365034, 6.4365034)
+z_index = 1
+scale = Vector2(5.368953, 5.368953)
 shape = SubResource("RectangleShape2D_287tu")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
@@ -36,12 +39,18 @@ mesh = SubResource("QuadMesh_0830c")
 scale = Vector2(6.0965424, 6.0965424)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
-scale = Vector2(1.8642144, 1.8642144)
+scale = Vector2(0.9237626, 0.9237626)
 shape = SubResource("RectangleShape2D_1f0kj")
 
 [node name="Timer" type="Timer" parent="Hitbox"]
 wait_time = 0.1
 autostart = true
+
+[node name="Hurtbox" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+scale = Vector2(8.221914, 8.221914)
+shape = SubResource("RectangleShape2D_afpow")
 
 [connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
 [connection signal="body_exited" from="Hitbox" to="." method="_on_hitbox_body_exited"]

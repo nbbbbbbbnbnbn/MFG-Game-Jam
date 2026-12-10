@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://c8nthheb4s3np"]
+[gd_scene load_steps=12 format=3 uid="uid://c8nthheb4s3np"]
 
 [ext_resource type="PackedScene" uid="uid://cwd2g1j1vrdiw" path="res://Scenes/player.tscn" id="1_jjgbg"]
 [ext_resource type="Texture2D" uid="uid://cfjcqo0s3qhn0" path="res://icon.svg" id="2_bo1nx"]
@@ -9,6 +9,14 @@
 [sub_resource type="QuadMesh" id="QuadMesh_bo1nx"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_kry3j"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_21xkr"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_6bp64"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_344ge"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_ynf5e"]
 
 [node name="Main" type="Node2D"]
 
@@ -26,7 +34,7 @@ position = Vector2(1318, 1206)
 
 [node name="Enemy Spawner" parent="." instance=ExtResource("4_jjvhh")]
 
-[node name="HUD" type="CanvasLayer" parent="."]
+[node name="HUD" type="CanvasLayer" parent="." groups=["HUD"]]
 script = ExtResource("5_kry3j")
 
 [node name="AmmoLabel" type="Label" parent="HUD"]
@@ -37,18 +45,11 @@ offset_bottom = 944.99994
 scale = Vector2(3.5670123, 3.5670123)
 text = "Ammo: 12/12"
 
-[node name="Ammo Mesh" type="MeshInstance2D" parent="HUD"]
+[node name="Ammo Mesh" type="MeshInstance2D" parent="HUD/AmmoLabel"]
 modulate = Color(0, 0, 0, 0.2509804)
 z_index = -1
-position = Vector2(311.375, 972.125)
-scale = Vector2(439.24997, 104.25003)
-mesh = SubResource("QuadMesh_kry3j")
-
-[node name="Time Left Mesh" type="MeshInstance2D" parent="HUD"]
-modulate = Color(0, 0, 0, 0.2509804)
-z_index = -1
-position = Vector2(971, 119.000046)
-scale = Vector2(323.1492, 101.217224)
+position = Vector2(55.89411, 14.052399)
+scale = Vector2(123.142265, 29.226149)
 mesh = SubResource("QuadMesh_kry3j")
 
 [node name="ReloadBar" type="ProgressBar" parent="HUD"]
@@ -66,3 +67,114 @@ offset_right = 959.0
 offset_bottom = 105.0
 scale = Vector2(2.9697516, 2.9697516)
 text = "TIME   60"
+
+[node name="Time Left Mesh" type="MeshInstance2D" parent="HUD/TimerLabel"]
+modulate = Color(0, 0, 0, 0.2509804)
+z_index = -1
+position = Vector2(40.40741, 12.458969)
+scale = Vector2(108.81354, 34.08272)
+mesh = SubResource("QuadMesh_kry3j")
+
+[node name="HPBar" type="ProgressBar" parent="HUD"]
+modulate = Color(1, 0, 0, 1)
+offset_left = 228.0
+offset_top = 104.00001
+offset_right = 815.0
+offset_bottom = 285.0
+scale = Vector2(0.65538573, 0.65538573)
+value = 100.0
+show_percentage = false
+
+[node name="HPMesh" type="MeshInstance2D" parent="HUD"]
+position = Vector2(159, 164)
+scale = Vector2(98.24493, 98.24493)
+mesh = SubResource("QuadMesh_21xkr")
+
+[node name="GameOverPanel" type="Control" parent="HUD"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="GameOverBackground" type="MeshInstance2D" parent="HUD/GameOverPanel"]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(962, 542)
+scale = Vector2(1921.9999, 1082)
+mesh = SubResource("QuadMesh_6bp64")
+
+[node name="Status Label" type="Label" parent="HUD/GameOverPanel"]
+layout_mode = 0
+offset_left = 71.99999
+offset_top = 347.99997
+offset_right = 218.0
+offset_bottom = 370.99997
+scale = Vector2(12.238572, 12.238572)
+theme_override_font_sizes/font_size = 12
+text = "TIME'S UP - 60S CLEARED!"
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="HUD/GameOverPanel"]
+layout_mode = 0
+offset_left = 843.0
+offset_top = 531.0
+offset_right = 931.0
+offset_bottom = 562.0
+scale = Vector2(3.0685809, 3.0685809)
+text = "Play Again"
+
+[node name="ReturnToTitleScreen" type="Button" parent="HUD"]
+z_index = 3
+offset_left = 1706.0
+offset_top = 77.0
+offset_right = 1714.0
+offset_bottom = 85.0
+scale = Vector2(17.277075, 17.277075)
+
+[node name="ReturnMesh" type="MeshInstance2D" parent="HUD/ReturnToTitleScreen"]
+z_index = -1
+position = Vector2(3.8779712, 3.7622108)
+scale = Vector2(5.521183, 5.521183)
+mesh = SubResource("QuadMesh_344ge")
+
+[node name="ScoreLabel" type="Label" parent="HUD"]
+offset_left = 816.00006
+offset_top = 186.00002
+offset_right = 898.00006
+offset_bottom = 209.00002
+scale = Vector2(3.4369295, 3.4369295)
+text = "SCORE:  10"
+horizontal_alignment = 1
+
+[node name="Score Mesh" type="MeshInstance2D" parent="HUD"]
+modulate = Color(0, 0, 0, 0.2509804)
+z_index = -1
+position = Vector2(975, 225)
+scale = Vector2(414.1629, 81.18835)
+mesh = SubResource("QuadMesh_ynf5e")
+
+[node name="HighScoreLabel" type="Label" parent="HUD"]
+offset_left = 768.0
+offset_top = 276.0
+offset_right = 886.0
+offset_bottom = 299.0
+scale = Vector2(3.5248914, 3.5248914)
+text = "HIGH:  10"
+horizontal_alignment = 1
+
+[node name="High Score Mesh" type="MeshInstance2D" parent="HUD"]
+modulate = Color(0, 0, 0, 0.2509804)
+z_index = -1
+position = Vector2(976, 318)
+scale = Vector2(408.63492, 85.232056)
+mesh = SubResource("QuadMesh_ynf5e")
+
+[node name="ComboLabel" type="Label" parent="HUD"]
+offset_left = 1230.0
+offset_top = 276.0
+offset_right = 1270.0
+offset_bottom = 299.0
+scale = Vector2(3.232346, 3.232346)
+text = "x1"
+
+[connection signal="pressed" from="HUD/ReturnToTitleScreen" to="HUD" method="_on_return_to_title_screen_pressed"]
