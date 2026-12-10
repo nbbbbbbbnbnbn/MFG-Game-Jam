@@ -12,6 +12,7 @@ scale = Vector2(0.6924921, 0.6924921)
 script = ExtResource("1_cvnsp")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+z_index = 1
 scale = Vector2(5.4257503, 5.4257503)
 shape = SubResource("RectangleShape2D_cvnsp")
 
