@@ -1,6 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://bs7uohptyvloh"]
+[gd_scene load_steps=3 format=3 uid="uid://bs7uohptyvloh"]
 
 [ext_resource type="Script" uid="uid://cwcqabxk1s2yf" path="res://Scripts/title_screen.gd" id="1_klylv"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_klylv"]
 
 [node name="Title Screen" type="CanvasLayer"]
 script = ExtResource("1_klylv")
@@ -13,9 +15,40 @@ offset_bottom = 685.0
 scale = Vector2(2.5896444, 2.5896444)
 text = "Quick Play"
 
+[node name="Boss Mode Button" type="Button" parent="."]
+offset_left = 236.0
+offset_top = 804.0
+offset_right = 333.0
+offset_bottom = 835.0
+scale = Vector2(2.5896444, 2.5896444)
+text = "Boss Mode"
+
+[node name="Chain Mesh" type="Node2D" parent="Boss Mode Button"]
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Boss Mode Button/Chain Mesh"]
+position = Vector2(47.540405, 14.561127)
+rotation = 0.08707702
+scale = Vector2(93.46869, 14.852919)
+mesh = SubResource("QuadMesh_klylv")
+
+[node name="MeshInstance2D2" type="MeshInstance2D" parent="Boss Mode Button/Chain Mesh"]
+position = Vector2(47.540405, 14.561127)
+rotation = -0.2617994
+scale = Vector2(93.46869, 14.85292)
+mesh = SubResource("QuadMesh_klylv")
+
 [node name="HighScoreLabel" type="Label" parent="."]
 offset_left = 240.0
 offset_top = 740.0
 offset_right = 280.0
 offset_bottom = 763.0
 scale = Vector2(2.364, 2.364)
+text = "High Score 100"
+
+[node name="BossHighScoreLabel" type="Label" parent="."]
+offset_left = 240.00002
+offset_top = 878.0
+offset_right = 354.0
+offset_bottom = 901.0
+scale = Vector2(2.364, 2.364)
+text = "High Score 100"

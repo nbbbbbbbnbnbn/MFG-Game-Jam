@@ -8,6 +8,7 @@ extends CharacterBody2D
 
 @onready var hitbox: Area2D = get_node_or_null("Hitbox")
 @onready var hit_cooldown_timer: Timer = get_node_or_null("Hitbox/Timer")
+@onready var animation: AnimatedSprite2D = $AnimatedSprite2D
 
 var knockback_velocity: Vector2 = Vector2.ZERO
 var player: CharacterBody2D = null
@@ -20,6 +21,7 @@ var _dying: bool = false
 
 
 func _ready() -> void:
+	animation.play("default")
 	add_to_group("Enemy")
 	_refresh_player_ref()
 

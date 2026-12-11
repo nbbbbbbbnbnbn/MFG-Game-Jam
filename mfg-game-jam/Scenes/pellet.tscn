@@ -1,11 +1,12 @@
 [gd_scene load_steps=4 format=3 uid="uid://b7i5q5d1o3d5l"]
 
 [ext_resource type="Script" uid="uid://b7gn85xhsb3vb" path="res://Scripts/pellet.gd" id="1_3383t"]
-[ext_resource type="Texture2D" uid="uid://cfjcqo0s3qhn0" path="res://icon.svg" id="2_w8cbf"]
+[ext_resource type="Texture2D" uid="uid://bkpbdd4oddmh4" path="res://Assets/MFG Jam Bullet.png" id="2_3383t"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_10ex8"]
 
 [node name="Pellet" type="Area2D"]
+scale = Vector2(0.6907681, 0.6907681)
 script = ExtResource("1_3383t")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
@@ -14,8 +15,9 @@ scale = Vector2(3.7879207, 3.7879207)
 shape = SubResource("CapsuleShape2D_10ex8")
 
 [node name="Visual" type="Sprite2D" parent="."]
-scale = Vector2(0.7945288, 0.4510642)
-texture = ExtResource("2_w8cbf")
+position = Vector2(-6, 0)
+scale = Vector2(2.879535, 1.6347489)
+texture = ExtResource("2_3383t")
 
 [node name="LifeTimer" type="Timer" parent="."]
 wait_time = 0.45

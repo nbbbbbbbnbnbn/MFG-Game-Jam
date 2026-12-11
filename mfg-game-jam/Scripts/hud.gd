@@ -5,15 +5,17 @@ const HIGH_SCORE_PATH := "user://highscore.cfg"
 @export var player_path: NodePath
 @export var reload_duration: float = 1.25
 @export var run_duration: float = 60.0
+@export var boss_mode: bool = false
 @export var title_screen_scene_path: String = "res://Scenes/title_screen.tscn"
 @export var combo_window: float = 2.5
 @export var max_combo: int = 10
 @export var combo_bonus_per_stack: int = 25
 @export var combo_zoom_scale: float = 2.45
-@export var combo_offset_below_high: Vector2 = Vector2(450.0, 100.0)
+@export var combo_offset_below_high: Vector2 = Vector2(450.0, 75.0)
 
 signal timer_finished
 signal player_died
+signal boss_won
 signal restart_requested
 signal score_changed(new_score: int, new_high_score: int)
 signal combo_changed(combo_count: int, time_left: float)
@@ -22,9 +24,9 @@ signal combo_changed(combo_count: int, time_left: float)
 @onready var reload_bar: ProgressBar = $ReloadBar
 @onready var timer_label: Label = $TimerLabel
 @onready var hp_bar: ProgressBar = get_node_or_null("HPBar")
-@onready var score_label: Label = get_node_or_null("ScoreLabel") 
-@onready var high_score_label: Label = get_node_or_null("HighScoreLabel") 
-@onready var combo_label: Label = get_node_or_null("ComboLabel")
+@onready var score_label: Label = get_node_or_null("ScoreLabel") if get_node_or_null("ScoreLabel") else get_node_or_null("Score Mesh")
+@onready var high_score_label: Label = get_node_or_null("HighScoreLabel") if get_node_or_null("HighScoreLabel") else get_node_or_null("High Score Mesh")
+@onready var combo_label: Label = get_node_or_null("ComboLabel") if get_node_or_null("ComboLabel") else get_node_or_null("Combo Mesh")
 @onready var game_over_background: CanvasItem = get_node_or_null("GameOverPanel")
 @onready var game_over_label: Label = get_node_or_null("GameOverPanel/Status Label")
 @onready var restart_button: Button = get_node_or_null("GameOverPanel/RestartButton")
@@ -68,7 +70,11 @@ func _ready() -> void:
 		restart_button.pressed.connect(_on_restart_pressed)
 
 	if timer_label:
-		timer_label.text = "TIME: %.1f" % _time_left
+		if boss_mode:
+			timer_label.visible = false
+		else:
+			timer_label.visible = true
+			timer_label.text = "TIME: %.1f" % _time_left
 
 	_position_combo_label()
 	_update_score_labels()
@@ -77,7 +83,7 @@ func _ready() -> void:
 
 
 func add_score(base_points: int) -> void:
-	if base_points <= 0 or _run_ended or _is_dead or _timer_done:
+	if base_points <= 0 or _run_ended or _is_dead or (not boss_mode and _timer_done):
 		return
 
 	if combo_time_left > 0.0:
@@ -100,6 +106,17 @@ func add_score(base_points: int) -> void:
 	_update_combo_label(true)
 	score_changed.emit(score, high_score)
 	combo_changed.emit(combo_multiplier, combo_time_left)
+
+
+func complete_boss_victory() -> void:
+	if _run_ended or _is_dead:
+		return
+	combo_time_left = 0.0
+	combo_multiplier = 1
+	last_points_gained = 0
+	_update_combo_label(false)
+	boss_won.emit()
+	_show_end_panel("RETROCOW DEFEATED!\nSCORE: %d | HIGH: %d" % [score, high_score])
 
 
 func _process(delta: float) -> void:
@@ -139,10 +156,11 @@ func _process(delta: float) -> void:
 		_show_end_panel("YOU DIED\nSCORE: %d | HIGH: %d" % [score, high_score])
 		return
 
-	if not _is_dead and not _timer_done:
+	if not boss_mode and not _is_dead and not _timer_done:
 		_time_left = maxf(_time_left - delta, 0.0)
 		if _time_left <= 0.0:
 			_timer_done = true
+			_mark_quick_play_beaten()
 			combo_time_left = 0.0
 			combo_multiplier = 1
 			last_points_gained = 0
@@ -151,8 +169,9 @@ func _process(delta: float) -> void:
 			_show_end_panel("60s SURVIVED!\nSCORE: %d | HIGH: %d" % [score, high_score])
 			return
 
-	if timer_label:
-		timer_label.text = "TIME: %.1f" % _time_left
+		if timer_label:
+			timer_label.visible = true
+			timer_label.text = "TIME: %.1f" % _time_left
 
 	var shotgun := _player.get_node_or_null("Shotgun Pivot")
 	if not shotgun:
@@ -204,6 +223,7 @@ func _process(delta: float) -> void:
 
 func show_boss_banner(text: String = "RETROCOW BOSS!") -> void:
 	if timer_label:
+		timer_label.visible = true
 		timer_label.text = text
 
 
@@ -278,19 +298,39 @@ func _update_combo_label(punch_zoom: bool) -> void:
 		_combo_tween = create_tween()
 		_combo_tween.set_pause_mode(Tween.TWEEN_PAUSE_BOUND)
 		_combo_tween.set_parallel(true)
-		_combo_tween.tween_property(combo_label, "scale", Vector2(2,2), 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		_combo_tween.tween_property(combo_label, "scale", Vector2(2, 2), 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		_combo_tween.tween_property(combo_label, "modulate", target_color, 0.2)
+
+
+func _high_score_key() -> String:
+	return "boss_high_score" if boss_mode else "quick_play_high_score"
 
 
 func _load_high_score() -> void:
 	var config := ConfigFile.new()
 	if config.load(HIGH_SCORE_PATH) == OK:
-		high_score = int(config.get_value("stats", "high_score", 0))
+		if boss_mode:
+			high_score = int(config.get_value("stats", "boss_high_score", 0))
+		else:
+			var legacy_high := int(config.get_value("stats", "high_score", 0))
+			high_score = int(config.get_value("stats", "quick_play_high_score", legacy_high))
 
 
 func _save_high_score() -> void:
 	var config := ConfigFile.new()
+	config.load(HIGH_SCORE_PATH)
+	config.set_value("stats", _high_score_key(), high_score)
+	if not boss_mode:
+		config.set_value("stats", "high_score", high_score)
+	config.save(HIGH_SCORE_PATH)
+
+
+func _mark_quick_play_beaten() -> void:
+	var config := ConfigFile.new()
+	config.load(HIGH_SCORE_PATH)
+	config.set_value("stats", "quick_play_high_score", high_score)
 	config.set_value("stats", "high_score", high_score)
+	config.set_value("progress", "quick_play_beaten", true)
 	config.save(HIGH_SCORE_PATH)
 
 

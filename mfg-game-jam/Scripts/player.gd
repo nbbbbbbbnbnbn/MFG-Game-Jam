@@ -37,7 +37,6 @@ var _hook_kick_grace_left: float = 0.0
 @onready var gun_pivot: Node2D = $"Shotgun Pivot"
 @onready var hook_line: Line2D = $"Shotgun Pivot/HookLine"
 
-
 func _physics_process(delta: float) -> void:
 	if _hook_cooldown_left > 0.0:
 		_hook_cooldown_left = max(_hook_cooldown_left - delta, 0.0)

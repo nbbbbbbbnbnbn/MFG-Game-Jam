@@ -2,7 +2,7 @@ extends Node2D
 
 @export_group("Shotgun Stats")
 @export var pellet_count: int = 7
-@export var spread_degrees: float = 22.0
+@export var spread_degrees: float = 15.0
 @export var pellet_speed: float = 950.0
 @export var pellet_damage: float = 15.0
 @export var fire_cooldown: float = 0.45
@@ -22,11 +22,13 @@ var _sprite_rest_x: float = 0.0
 @onready var player: CharacterBody2D = get_parent() as CharacterBody2D
 @onready var muzzle: Marker2D = $Muzzle
 @onready var gun_sprite: Node2D = $"Shotgun Sprite"
+@onready var animation: AnimatedSprite2D = $AnimatedSprite2D
 
 var ammo = max_ammo
 var is_reloading = false
 
 func _ready() -> void:
+	animation.play("Idle")
 	if gun_sprite:
 		_sprite_rest_x = gun_sprite.position.x
 
@@ -48,7 +50,14 @@ func _process(delta: float) -> void:
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and _cooldown_left <= 0.0:
 		fire()
 
+func play_animation() -> void:
+	animation.play("Shoot")
+	await get_tree().create_timer(0.5).timeout
+	animation.play("Idle")
+
 func reload() -> void:
+	if is_reloading:
+		return
 	is_reloading = true
 	await get_tree().create_timer(reload_cooldown).timeout
 	is_reloading = false
@@ -60,6 +69,7 @@ func fire() -> void:
 	if ammo <= 0:
 		reload()
 		return
+	play_animation()
 	ammo -= 1
 	_cooldown_left = fire_cooldown
 
