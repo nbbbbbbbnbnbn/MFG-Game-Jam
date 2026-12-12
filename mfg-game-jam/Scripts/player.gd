@@ -36,6 +36,7 @@ var _hook_kick_grace_left: float = 0.0
 
 @onready var gun_pivot: Node2D = $"Shotgun Pivot"
 @onready var hook_line: Line2D = $"Shotgun Pivot/HookLine"
+@onready var grapple_sfx: AudioStreamPlayer = $"Grapple sfx"
 
 func _physics_process(delta: float) -> void:
 	if _hook_cooldown_left > 0.0:
@@ -109,6 +110,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _fire_hook() -> void:
+	grapple_sfx.play()
 	_hook_cooldown_left = hook_cooldown
 	var aim_angle := gun_pivot.global_rotation if gun_pivot else rotation
 	var origin := hook_line.global_position if hook_line else global_position

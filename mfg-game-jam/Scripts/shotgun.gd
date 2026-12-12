@@ -23,6 +23,8 @@ var _sprite_rest_x: float = 0.0
 @onready var muzzle: Marker2D = $Muzzle
 @onready var gun_sprite: Node2D = $"Shotgun Sprite"
 @onready var animation: AnimatedSprite2D = $AnimatedSprite2D
+@onready var reload_sfx: AudioStreamPlayer = $"../Reload sfx"
+@onready var shooting_sfx: AudioStreamPlayer = $"../Shooting sfx"
 
 var ammo = max_ammo
 var is_reloading = false
@@ -58,6 +60,7 @@ func play_animation() -> void:
 func reload() -> void:
 	if is_reloading:
 		return
+	reload_sfx.play()
 	is_reloading = true
 	await get_tree().create_timer(reload_cooldown).timeout
 	is_reloading = false
@@ -70,6 +73,7 @@ func fire() -> void:
 		reload()
 		return
 	play_animation()
+	shooting_sfx.play()
 	ammo -= 1
 	_cooldown_left = fire_cooldown
 

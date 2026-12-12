@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3 uid="uid://cw1b0sov3ud1l"]
+
+[ext_resource type="Script" uid="uid://l88d57i8gcit" path="res://Scripts/big_bullet.gd" id="1_1ltgj"]
+[ext_resource type="Texture2D" uid="uid://bkpbdd4oddmh4" path="res://Assets/MFG Jam Bullet.png" id="1_q5rgf"]
+[ext_resource type="AudioStream" uid="uid://dpkyl0170dgwr" path="res://SFX/Player hit sfx.wav" id="3_bbd1i"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1ltgj"]
+size = Vector2(29.37259, 11.107282)
+
+[node name="BigBullet" type="Area2D"]
+scale = Vector2(3.7198892, 3.7198892)
+script = ExtResource("1_1ltgj")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(3.7499154, 3.7499154)
+texture = ExtResource("1_q5rgf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(4.0513964, 4.0513964)
+shape = SubResource("RectangleShape2D_1ltgj")
+
+[node name="Player Hit SFX" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_bbd1i")

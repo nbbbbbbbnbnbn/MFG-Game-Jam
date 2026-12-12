@@ -16,7 +16,7 @@ signal intro_finished
 @onready var boss: Node2D = get_node_or_null(boss_path)
 @onready var throne_target: Node2D = get_node_or_null(throne_target_path)
 @onready var throne_prop: Node2D = get_node_or_null(throne_boss_prop_path)
-
+@onready var rat_king_health: Node2D = $"HUD/Rat King Health"
 
 func _ready() -> void:
 	if not player:
@@ -28,6 +28,9 @@ func _ready() -> void:
 
 	if throne_prop:
 		throne_prop.visible = true
+		
+	if rat_king_health:
+		rat_king_health.visible = false
 
 	if boss:
 		boss.visible = false
@@ -77,6 +80,7 @@ func _play_intro_sequence() -> void:
 	var landing_pos := player.global_position + land_offset_from_player
 	boss.global_position = landing_pos + Vector2(0.0, -650.0)
 	boss.visible = true
+	rat_king_health.visible = true
 
 	var slam := create_tween()
 	slam.tween_property(boss, "global_position", landing_pos, 0.32).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dqoi72rlju5mk"
+path="res://.godot/imported/Gunshot sfx.wav-e674b1d091033538760afa48bb33990e.sample"
+
+[deps]
+
+source_file="res://SFX/Gunshot sfx.wav"
+dest_files=["res://.godot/imported/Gunshot sfx.wav-e674b1d091033538760afa48bb33990e.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

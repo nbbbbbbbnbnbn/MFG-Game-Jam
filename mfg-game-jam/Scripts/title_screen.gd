@@ -10,6 +10,7 @@ const HIGH_SCORE_PATH := "user://highscore.cfg"
 @onready var chains_mesh: CanvasItem = get_node_or_null("Boss Mode Button/Chain Mesh")
 @onready var high_score_label: Label = get_node_or_null("HighScoreLabel")
 @onready var boss_high_score_label: Label = get_node_or_null("BossHighScoreLabel")
+@onready var button_click_sfx: AudioStreamPlayer = $"Button Click"
 
 var boss_unlocked: bool = false
 
@@ -57,10 +58,12 @@ func _load_progress_and_refresh() -> void:
 
 
 func _on_quick_play_pressed() -> void:
+	button_click_sfx.play()
 	get_tree().change_scene_to_file(quick_play_scene_path)
 
 
 func _on_boss_mode_pressed() -> void:
+	button_click_sfx.play()
 	if not boss_unlocked:
 		return
 	get_tree().change_scene_to_file(boss_mode_scene_path)

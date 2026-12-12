@@ -1,8 +1,10 @@
-[gd_scene load_steps=6 format=3 uid="uid://dlmmyls2eae7v"]
+[gd_scene load_steps=8 format=3 uid="uid://dlmmyls2eae7v"]
 
 [ext_resource type="Script" uid="uid://i4851ue53lw3" path="res://Scripts/retro_cow_boss.gd" id="1_twvmn"]
 [ext_resource type="PackedScene" uid="uid://fk21pkeqmahf" path="res://Scenes/enemy.tscn" id="2_mrops"]
 [ext_resource type="Texture2D" uid="uid://d251x2fo4srfv" path="res://Assets/MFG Jam RetroCow Boss.png" id="2_twvmn"]
+[ext_resource type="PackedScene" uid="uid://cw1b0sov3ud1l" path="res://Scenes/big_bullet.tscn" id="3_5hb7n"]
+[ext_resource type="AudioStream" uid="uid://dpkyl0170dgwr" path="res://SFX/Player hit sfx.wav" id="5_21cra"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5hb7n"]
 
@@ -11,6 +13,7 @@
 [node name="RetroCowBoss" type="CharacterBody2D"]
 script = ExtResource("1_twvmn")
 mouse_scene = ExtResource("2_mrops")
+big_bullet_scene = ExtResource("3_5hb7n")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("2_twvmn")
@@ -28,6 +31,9 @@ scale = Vector2(6.332541, 6.332541)
 shape = SubResource("RectangleShape2D_twvmn")
 
 [node name="Timer" type="Timer" parent="Hitbox"]
+
+[node name="Player Hit SFX" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_21cra")
 
 [connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
 [connection signal="body_exited" from="Hitbox" to="." method="_on_hitbox_body_exited"]

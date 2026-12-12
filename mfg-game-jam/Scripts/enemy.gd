@@ -9,6 +9,8 @@ extends CharacterBody2D
 @onready var hitbox: Area2D = get_node_or_null("Hitbox")
 @onready var hit_cooldown_timer: Timer = get_node_or_null("Hitbox/Timer")
 @onready var animation: AnimatedSprite2D = $AnimatedSprite2D
+@onready var squeak_sfx: AudioStreamPlayer = $"Squeak sfx"
+@onready var player_hit_sfx: AudioStreamPlayer = $"Player hit sfx"
 
 var knockback_velocity: Vector2 = Vector2.ZERO
 var player: CharacterBody2D = null
@@ -79,6 +81,7 @@ func take_damage(damage: float) -> void:
 		return
 
 	health -= damage
+	squeak_sfx.play()
 	if health <= 0.0:
 		_die()
 		return
@@ -98,6 +101,8 @@ func damage_player(damage: float) -> void:
 		_refresh_player_ref()
 	if not player or not is_instance_valid(player):
 		return
+		
+	player_hit_sfx.play()
 
 	if "hp" in player:
 		player.hp = maxf(float(player.hp) - damage, 0.0)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=4 uid="uid://c8nthheb4s3np"]
+[gd_scene load_steps=25 format=4 uid="uid://c8nthheb4s3np"]
 
 [ext_resource type="PackedScene" uid="uid://cwd2g1j1vrdiw" path="res://Scenes/player.tscn" id="1_jjgbg"]
 [ext_resource type="PackedScene" uid="uid://fk21pkeqmahf" path="res://Scenes/enemy.tscn" id="3_8gbba"]
@@ -7,6 +7,12 @@
 [ext_resource type="Script" uid="uid://doalthgej2o6b" path="res://Scripts/hud.gd" id="5_kry3j"]
 [ext_resource type="Texture2D" uid="uid://d251x2fo4srfv" path="res://Assets/MFG Jam RetroCow Boss.png" id="6_6bp64"]
 [ext_resource type="Texture2D" uid="uid://c65ptqwcbpy3i" path="res://Assets/MFG Jam Tileset.png" id="6_21xkr"]
+[ext_resource type="Texture2D" uid="uid://0e5xpc03itf3" path="res://Assets/Return Button.png" id="6_344ge"]
+[ext_resource type="Texture2D" uid="uid://1agk7ynj0126" path="res://Assets/Heart.png" id="6_ynf5e"]
+[ext_resource type="Texture2D" uid="uid://bincy8dxw5e28" path="res://Assets/Throne.png" id="9_hptm8"]
+[ext_resource type="Texture2D" uid="uid://demfo6dkk6tml" path="res://Assets/MFG Jam Mouse-Sheet.png" id="11_6iyac"]
+[ext_resource type="Script" uid="uid://bfo0eyer7ymqf" path="res://Scripts/background_mouses.gd" id="12_fdnlq"]
+[ext_resource type="AudioStream" uid="uid://cukbwgroiuw8q" path="res://SFX/button_click.wav" id="13_fdnlq"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_kry3j"]
 
@@ -35,6 +41,28 @@ physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_21xkr")
 
 [sub_resource type="QuadMesh" id="QuadMesh_hptm8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ddcx8"]
+atlas = ExtResource("11_6iyac")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6cnex"]
+atlas = ExtResource("11_6iyac")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jkdf5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ddcx8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6cnex")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="Main" type="Node2D"]
 
@@ -105,8 +133,9 @@ show_percentage = false
 
 [node name="HPMesh" type="MeshInstance2D" parent="HUD"]
 position = Vector2(159, 164)
-scale = Vector2(98.24493, 98.24493)
+scale = Vector2(141.245, -141.245)
 mesh = SubResource("QuadMesh_21xkr")
+texture = ExtResource("6_ynf5e")
 
 [node name="GameOverPanel" type="Control" parent="HUD"]
 visible = false
@@ -150,10 +179,10 @@ offset_bottom = 85.0
 scale = Vector2(17.277075, 17.277075)
 
 [node name="ReturnMesh" type="MeshInstance2D" parent="HUD/ReturnToTitleScreen"]
-z_index = -1
 position = Vector2(3.8779712, 3.7622108)
-scale = Vector2(5.521183, 5.521183)
+scale = Vector2(5.521, -5.521)
 mesh = SubResource("QuadMesh_344ge")
+texture = ExtResource("6_344ge")
 
 [node name="ScoreLabel" type="Label" parent="HUD"]
 offset_left = 816.00006
@@ -207,16 +236,282 @@ tile_set = SubResource("TileSet_344ge")
 
 [node name="ThroneSprite" type="MeshInstance2D" parent="ColosseumBackground/Throne"]
 z_index = -2
-position = Vector2(0, -9653)
-scale = Vector2(839.0399, 839.0399)
+position = Vector2(0, -9625)
+scale = Vector2(839.04, -839.04)
 mesh = SubResource("QuadMesh_hptm8")
+texture = ExtResource("9_hptm8")
 
 [node name="ThroneBossProp" type="Sprite2D" parent="ColosseumBackground/Throne"]
 position = Vector2(0, -9570)
-scale = Vector2(3.7652555, 3.7652555)
+scale = Vector2(2.8899212, 2.8899212)
 texture = ExtResource("6_6bp64")
 
 [node name="ThroneCameraTarget" type="Marker2D" parent="ColosseumBackground"]
 position = Vector2(0, -9391)
 
+[node name="Background Mices" type="Node2D" parent="ColosseumBackground"]
+scale = Vector2(0.97490597, 0.97490597)
+
+[node name="Background Mouses" type="AnimatedSprite2D" parent="ColosseumBackground/Background Mices"]
+position = Vector2(-9704, 367)
+scale = Vector2(3.408736, 3.408736)
+sprite_frames = SubResource("SpriteFrames_jkdf5")
+script = ExtResource("12_fdnlq")
+
+[node name="Background Mouses2" type="AnimatedSprite2D" parent="ColosseumBackground/Background Mices"]
+position = Vector2(-9708.999, -152)
+scale = Vector2(3.408736, 3.408736)
+sprite_frames = SubResource("SpriteFrames_jkdf5")
+script = ExtResource("12_fdnlq")
+
+[node name="Background Mouses3" type="AnimatedSprite2D" parent="ColosseumBackground/Background Mices"]
+position = Vector2(-9691.999, -849)
+scale = Vector2(3.4087355, 3.4087355)
+sprite_frames = SubResource("SpriteFrames_jkdf5")
+script = ExtResource("12_fdnlq")
+
+[node name="Background Mouses4" type="AnimatedSprite2D" parent="ColosseumBackground/Background Mices"]
+position = Vector2(-9700, -1580)
+scale = Vector2(3.4087355, 3.4087355)
+sprite_frames = SubResource("SpriteFrames_jkdf5")
+script = ExtResource("12_fdnlq")
+
+[node name="Background Mouses5" type="AnimatedSprite2D" parent="ColosseumBackground/Background Mices"]
+position = Vector2(-9632, -2455)
+scale = Vector2(3.4087355, 3.4087355)
+sprite_frames = SubResource("SpriteFrames_jkdf5")
+script = ExtResource("12_fdnlq")
+
+[node name="Background Mouses6" type="AnimatedSprite2D" parent="ColosseumBackground/Background Mices"]
+position = Vector2(-9522, -3287)
+scale = Vector2(3.4087355, 3.4087355)
+sprite_frames = SubResource("SpriteFrames_jkdf5")
+script = ExtResource("12_fdnlq")
+
+[node name="Background Mouses7" type="AnimatedSprite2D" parent="ColosseumBackground/Background Mices"]
+position = Vector2(-9284, -4043)
+rotation = 0.5985792
+scale = Vector2(3.4087355, 3.4087355)
+sprite_frames = SubResource("SpriteFrames_jkdf5")
+script = ExtResource("12_fdnlq")
+
+[node name="Background Mouses8" type="AnimatedSprite2D" parent="ColosseumBackground/Background Mices"]
+position = Vector2(-8884.999, -4578)
+rotation = 0.59003943
+scale = Vector2(3.4087353, 3.4087353)
+sprite_frames = SubResource("SpriteFrames_jkdf5")
+script = ExtResource("12_fdnlq")
+
+[node name="Background Mouses9" type="AnimatedSprite2D" parent="ColosseumBackground/Background Mices"]
+position = Vector2(-8264, -5410.0005)
+rotation = 0.59003943
+scale = Vector2(3.4087362, 3.4087362)
+sprite_frames = SubResource("SpriteFrames_jkdf5")
+script = ExtResource("12_fdnlq")
+
+[node name="Background Mouses10" type="AnimatedSprite2D" parent="ColosseumBackground/Background Mices"]
+position = Vector2(-7491, -6403.9995)
+rotation = 0.59003943
+scale = Vector2(3.4087353, 3.4087353)
+sprite_frames = SubResource("SpriteFrames_jkdf5")
+script = ExtResource("12_fdnlq")
+
+[node name="Background Mouses11" type="AnimatedSprite2D" parent="ColosseumBackground/Background Mices"]
+position = Vector2(-6591, -7534)
+rotation = 0.59003943
+scale = Vector2(3.4087355, 3.4087355)
+sprite_frames = SubResource("SpriteFrames_jkdf5")
+script = ExtResource("12_fdnlq")
+
+[node name="Background Mouses12" type="AnimatedSprite2D" parent="ColosseumBackground/Background Mices"]
+position = Vector2(-5817.9995, -8621)
+rotation = 0.59003943
+scale = Vector2(3.4087353, 3.4087353)
+sprite_frames = SubResource("SpriteFrames_jkdf5")
+script = ExtResource("12_fdnlq")
+
+[node name="Background Mouses13" type="AnimatedSprite2D" parent="ColosseumBackground/Background Mices"]
+position = Vector2(-5164, -9258)
+rotation = 0.59003943
+scale = Vector2(3.4087355, 3.4087355)
+sprite_frames = SubResource("SpriteFrames_jkdf5")
+script = ExtResource("12_fdnlq")
+
+[node name="Background Mouses14" type="AnimatedSprite2D" parent="ColosseumBackground/Background Mices"]
+position = Vector2(5532, -9212.999)
+rotation = -3.731514
+scale = Vector2(3.4087355, 3.4087355)
+sprite_frames = SubResource("SpriteFrames_jkdf5")
+script = ExtResource("12_fdnlq")
+
+[node name="Background Mouses15" type="AnimatedSprite2D" parent="ColosseumBackground/Background Mices"]
+position = Vector2(5972.0005, -8750)
+rotation = -3.731514
+scale = Vector2(3.4087355, 3.4087355)
+sprite_frames = SubResource("SpriteFrames_jkdf5")
+script = ExtResource("12_fdnlq")
+
+[node name="Background Mouses16" type="AnimatedSprite2D" parent="ColosseumBackground/Background Mices"]
+position = Vector2(6637, -7991)
+rotation = -3.731514
+scale = Vector2(3.4087353, 3.4087353)
+sprite_frames = SubResource("SpriteFrames_jkdf5")
+script = ExtResource("12_fdnlq")
+
+[node name="Background Mouses17" type="AnimatedSprite2D" parent="ColosseumBackground/Background Mices"]
+position = Vector2(7349.0005, -7081.0005)
+rotation = -3.731514
+scale = Vector2(3.4087355, 3.4087355)
+sprite_frames = SubResource("SpriteFrames_jkdf5")
+script = ExtResource("12_fdnlq")
+
+[node name="Background Mouses18" type="AnimatedSprite2D" parent="ColosseumBackground/Background Mices"]
+position = Vector2(8165.9995, -5984.0005)
+rotation = -3.731514
+scale = Vector2(3.4087355, 3.4087355)
+sprite_frames = SubResource("SpriteFrames_jkdf5")
+script = ExtResource("12_fdnlq")
+
+[node name="Background Mouses19" type="AnimatedSprite2D" parent="ColosseumBackground/Background Mices"]
+position = Vector2(8855, -5004)
+rotation = -3.731514
+scale = Vector2(3.4087355, 3.4087355)
+sprite_frames = SubResource("SpriteFrames_jkdf5")
+script = ExtResource("12_fdnlq")
+
+[node name="Background Mouses20" type="AnimatedSprite2D" parent="ColosseumBackground/Background Mices"]
+position = Vector2(9193, -3813.9995)
+rotation = 3.1415927
+scale = Vector2(3.4087353, 3.4087353)
+sprite_frames = SubResource("SpriteFrames_jkdf5")
+script = ExtResource("12_fdnlq")
+
+[node name="Background Mouses21" type="AnimatedSprite2D" parent="ColosseumBackground/Background Mices"]
+position = Vector2(9170, -2635)
+rotation = 3.1415927
+scale = Vector2(3.4087353, 3.4087353)
+sprite_frames = SubResource("SpriteFrames_jkdf5")
+script = ExtResource("12_fdnlq")
+
+[node name="Background Mouses22" type="AnimatedSprite2D" parent="ColosseumBackground/Background Mices"]
+position = Vector2(9158, -826.00024)
+rotation = 3.1415927
+scale = Vector2(3.4087353, 3.4087353)
+sprite_frames = SubResource("SpriteFrames_jkdf5")
+script = ExtResource("12_fdnlq")
+
+[node name="Background Mouses23" type="AnimatedSprite2D" parent="ColosseumBackground/Background Mices"]
+position = Vector2(9122.999, 1450)
+rotation = 3.1415927
+scale = Vector2(3.4087355, 3.4087355)
+sprite_frames = SubResource("SpriteFrames_jkdf5")
+script = ExtResource("12_fdnlq")
+
+[node name="Background Mouses24" type="AnimatedSprite2D" parent="ColosseumBackground/Background Mices"]
+position = Vector2(9158, 2921)
+rotation = 3.1415927
+scale = Vector2(3.4087353, 3.4087353)
+sprite_frames = SubResource("SpriteFrames_jkdf5")
+script = ExtResource("12_fdnlq")
+
+[node name="Background Mouses25" type="AnimatedSprite2D" parent="ColosseumBackground/Background Mices"]
+position = Vector2(8284, 4554.9995)
+rotation = 3.9028182
+scale = Vector2(3.408736, 3.408736)
+sprite_frames = SubResource("SpriteFrames_jkdf5")
+script = ExtResource("12_fdnlq")
+
+[node name="Background Mouses26" type="AnimatedSprite2D" parent="ColosseumBackground/Background Mices"]
+position = Vector2(7000, 5476.9995)
+rotation = 3.9028182
+scale = Vector2(3.4087353, 3.4087353)
+sprite_frames = SubResource("SpriteFrames_jkdf5")
+script = ExtResource("12_fdnlq")
+
+[node name="Background Mouses27" type="AnimatedSprite2D" parent="ColosseumBackground/Background Mices"]
+position = Vector2(5728, 6784)
+rotation = 3.9028182
+scale = Vector2(3.4087353, 3.4087353)
+sprite_frames = SubResource("SpriteFrames_jkdf5")
+script = ExtResource("12_fdnlq")
+
+[node name="Background Mouses28" type="AnimatedSprite2D" parent="ColosseumBackground/Background Mices"]
+position = Vector2(3627.0005, 7531)
+rotation = 4.712389
+scale = Vector2(3.4087355, 3.4087355)
+sprite_frames = SubResource("SpriteFrames_jkdf5")
+script = ExtResource("12_fdnlq")
+
+[node name="Background Mouses29" type="AnimatedSprite2D" parent="ColosseumBackground/Background Mices"]
+position = Vector2(1910.9998, 7578)
+rotation = 4.712389
+scale = Vector2(3.4087355, 3.4087355)
+sprite_frames = SubResource("SpriteFrames_jkdf5")
+script = ExtResource("12_fdnlq")
+
+[node name="Background Mouses30" type="AnimatedSprite2D" parent="ColosseumBackground/Background Mices"]
+position = Vector2(-330.00024, 7554.9995)
+rotation = 4.712389
+scale = Vector2(3.4087355, 3.4087355)
+sprite_frames = SubResource("SpriteFrames_jkdf5")
+script = ExtResource("12_fdnlq")
+
+[node name="Background Mouses31" type="AnimatedSprite2D" parent="ColosseumBackground/Background Mices"]
+position = Vector2(-2559, 7473)
+rotation = 4.712389
+scale = Vector2(3.4087355, 3.4087355)
+sprite_frames = SubResource("SpriteFrames_jkdf5")
+script = ExtResource("12_fdnlq")
+
+[node name="Background Mouses32" type="AnimatedSprite2D" parent="ColosseumBackground/Background Mices"]
+position = Vector2(-5243.9995, 6958.9995)
+rotation = 5.3539133
+scale = Vector2(3.4087358, 3.4087358)
+sprite_frames = SubResource("SpriteFrames_jkdf5")
+script = ExtResource("12_fdnlq")
+
+[node name="Background Mouses33" type="AnimatedSprite2D" parent="ColosseumBackground/Background Mices"]
+position = Vector2(-6083, 6182.0005)
+rotation = 5.3539133
+scale = Vector2(3.4087358, 3.4087358)
+sprite_frames = SubResource("SpriteFrames_jkdf5")
+script = ExtResource("12_fdnlq")
+
+[node name="Background Mouses34" type="AnimatedSprite2D" parent="ColosseumBackground/Background Mices"]
+position = Vector2(-7075.9995, 5342.9995)
+rotation = 5.3539133
+scale = Vector2(3.4087355, 3.4087355)
+sprite_frames = SubResource("SpriteFrames_jkdf5")
+script = ExtResource("12_fdnlq")
+
+[node name="Background Mouses35" type="AnimatedSprite2D" parent="ColosseumBackground/Background Mices"]
+position = Vector2(-8223, 4258.0005)
+rotation = 5.3539133
+scale = Vector2(3.4087358, 3.4087358)
+sprite_frames = SubResource("SpriteFrames_jkdf5")
+script = ExtResource("12_fdnlq")
+
+[node name="Background Mouses36" type="AnimatedSprite2D" parent="ColosseumBackground/Background Mices"]
+position = Vector2(-9216, 3535)
+rotation = 5.3539133
+scale = Vector2(3.4087358, 3.4087358)
+sprite_frames = SubResource("SpriteFrames_jkdf5")
+script = ExtResource("12_fdnlq")
+
+[node name="Background Mouses37" type="AnimatedSprite2D" parent="ColosseumBackground/Background Mices"]
+position = Vector2(-9723.999, 2195.9995)
+scale = Vector2(3.4087355, 3.4087355)
+sprite_frames = SubResource("SpriteFrames_jkdf5")
+script = ExtResource("12_fdnlq")
+
+[node name="Background Mouses38" type="AnimatedSprite2D" parent="ColosseumBackground/Background Mices"]
+position = Vector2(-9701, 1280)
+scale = Vector2(3.4087355, 3.4087355)
+sprite_frames = SubResource("SpriteFrames_jkdf5")
+script = ExtResource("12_fdnlq")
+
+[node name="Button Click" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("13_fdnlq")
+
+[connection signal="pressed" from="HUD/GameOverPanel/RestartButton" to="HUD" method="_on_restart_button_pressed"]
 [connection signal="pressed" from="HUD/ReturnToTitleScreen" to="HUD" method="_on_return_to_title_screen_pressed"]

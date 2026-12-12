@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://ct84v80k8h3pg"
+path="res://.godot/imported/Grapple Hook sfx.wav-8b04e4f99028a45174d1c70c0923e6ee.sample"
+
+[deps]
+
+source_file="res://SFX/Grapple Hook sfx.wav"
+dest_files=["res://.godot/imported/Grapple Hook sfx.wav-8b04e4f99028a45174d1c70c0923e6ee.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

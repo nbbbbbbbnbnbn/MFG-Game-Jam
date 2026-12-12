@@ -30,6 +30,7 @@ signal combo_changed(combo_count: int, time_left: float)
 @onready var game_over_background: CanvasItem = get_node_or_null("GameOverPanel")
 @onready var game_over_label: Label = get_node_or_null("GameOverPanel/Status Label")
 @onready var restart_button: Button = get_node_or_null("GameOverPanel/RestartButton")
+@onready var button_click: AudioStreamPlayer = $"../Button Click"
 
 var score: int = 0
 var high_score: int = 0
@@ -337,6 +338,7 @@ func _mark_quick_play_beaten() -> void:
 func _on_restart_pressed() -> void:
 	_run_ended = false
 	get_tree().paused = false
+	button_click.play()
 	restart_requested.emit()
 	get_tree().reload_current_scene()
 
@@ -349,6 +351,7 @@ func _refresh_player() -> void:
 
 
 func _on_return_to_title_screen_pressed() -> void:
+	button_click.play()
 	_run_ended = false
 	get_tree().paused = false
 	get_tree().change_scene_to_file(title_screen_scene_path)

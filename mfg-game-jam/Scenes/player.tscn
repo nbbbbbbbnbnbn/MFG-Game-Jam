@@ -1,10 +1,13 @@
-[gd_scene load_steps=10 format=3 uid="uid://cwd2g1j1vrdiw"]
+[gd_scene load_steps=13 format=3 uid="uid://cwd2g1j1vrdiw"]
 
 [ext_resource type="Script" uid="uid://dl7e81uogvuq2" path="res://Scripts/player.gd" id="1_cvnsp"]
 [ext_resource type="Texture2D" uid="uid://cfjcqo0s3qhn0" path="res://icon.svg" id="1_v0iea"]
 [ext_resource type="Script" uid="uid://c0elrpc02rtg" path="res://Scripts/shotgun.gd" id="3_vgqql"]
 [ext_resource type="PackedScene" uid="uid://b7i5q5d1o3d5l" path="res://Scenes/pellet.tscn" id="4_fkybt"]
 [ext_resource type="Texture2D" uid="uid://pevd3tqsnlrn" path="res://Assets/MFG Jam Player Sprite-Sheet.png" id="5_fkybt"]
+[ext_resource type="AudioStream" uid="uid://ct84v80k8h3pg" path="res://SFX/Grapple Hook sfx.wav" id="6_x3wgy"]
+[ext_resource type="AudioStream" uid="uid://dclljym2n4bs3" path="res://SFX/Reload sfx.wav" id="7_3smsa"]
+[ext_resource type="AudioStream" uid="uid://dqoi72rlju5mk" path="res://SFX/Gunshot sfx.wav" id="8_8erm5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cvnsp"]
 
@@ -50,7 +53,6 @@ texture = ExtResource("1_v0iea")
 
 [node name="Shotgun Pivot" type="Node2D" parent="."]
 script = ExtResource("3_vgqql")
-spread_degrees = 15.0
 pellet_scene = ExtResource("4_fkybt")
 
 [node name="Muzzle" type="Marker2D" parent="Shotgun Pivot"]
@@ -73,3 +75,12 @@ position = Vector2(2.8881195, -40.433674)
 scale = Vector2(6.321196, 6.321196)
 sprite_frames = SubResource("SpriteFrames_f1ek2")
 animation = &"Idle"
+
+[node name="Grapple sfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_x3wgy")
+
+[node name="Reload sfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_3smsa")
+
+[node name="Shooting sfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_8erm5")

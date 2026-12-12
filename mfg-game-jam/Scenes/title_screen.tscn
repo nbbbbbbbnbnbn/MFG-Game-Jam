@@ -1,8 +1,10 @@
-[gd_scene load_steps=3 format=3 uid="uid://bs7uohptyvloh"]
+[gd_scene load_steps=5 format=3 uid="uid://bs7uohptyvloh"]
 
 [ext_resource type="Script" uid="uid://cwcqabxk1s2yf" path="res://Scripts/title_screen.gd" id="1_klylv"]
+[ext_resource type="Texture2D" uid="uid://vgsk3fwqcs77" path="res://Assets/MFG Jam Chains.png" id="2_p3fck"]
+[ext_resource type="AudioStream" uid="uid://cukbwgroiuw8q" path="res://SFX/button_click.wav" id="3_4gxqj"]
 
-[sub_resource type="QuadMesh" id="QuadMesh_klylv"]
+[sub_resource type="QuadMesh" id="QuadMesh_4gxqj"]
 
 [node name="Title Screen" type="CanvasLayer"]
 script = ExtResource("1_klylv")
@@ -25,17 +27,11 @@ text = "Boss Mode"
 
 [node name="Chain Mesh" type="Node2D" parent="Boss Mode Button"]
 
-[node name="MeshInstance2D" type="MeshInstance2D" parent="Boss Mode Button/Chain Mesh"]
-position = Vector2(47.540405, 14.561127)
-rotation = 0.08707702
-scale = Vector2(93.46869, 14.852919)
-mesh = SubResource("QuadMesh_klylv")
-
-[node name="MeshInstance2D2" type="MeshInstance2D" parent="Boss Mode Button/Chain Mesh"]
-position = Vector2(47.540405, 14.561127)
-rotation = -0.2617994
-scale = Vector2(93.46869, 14.85292)
-mesh = SubResource("QuadMesh_klylv")
+[node name="Chains Art" type="MeshInstance2D" parent="Boss Mode Button/Chain Mesh"]
+position = Vector2(47.496872, 13.901524)
+scale = Vector2(96.16402, -32.509254)
+mesh = SubResource("QuadMesh_4gxqj")
+texture = ExtResource("2_p3fck")
 
 [node name="HighScoreLabel" type="Label" parent="."]
 offset_left = 240.0
@@ -52,3 +48,6 @@ offset_right = 354.0
 offset_bottom = 901.0
 scale = Vector2(2.364, 2.364)
 text = "High Score 100"
+
+[node name="Button Click" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_4gxqj")

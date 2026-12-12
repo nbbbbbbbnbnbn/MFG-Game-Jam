@@ -6,9 +6,17 @@ extends CharacterBody2D
 @export var mice_per_summon: int = 3
 @export var max_active_mice: int = 12
 
+@export_group("Big Bullet Attack")
+@export var big_bullet_scene: PackedScene
+@export var bullet_interval: float = 4.2
+@export var big_bullet_speed: float = 520.0
+@export var big_bullet_damage: float = 25.0
+@export var big_bullet_scale: Vector2 = Vector2(2.8, 2.8)
+
 @export var speed: float = 420.0
 @export var charge_speed: float = 1150.0
-@export var health: float = 2500.0
+@export var max_health: float = 5000.0
+@export var health: float = max_health
 @export var knockback_resistance: float = 0.25
 @export var knockback_friction: float = 1100.0
 @export var score_value: int = 1000
@@ -22,6 +30,7 @@ signal boss_defeated
 
 @onready var hitbox: Area2D = get_node_or_null("Hitbox")
 @onready var hit_cooldown_timer: Timer = get_node_or_null("Hitbox/Timer")
+@onready var player_hit_sfx: AudioStreamPlayer = $"Player Hit SFX"
 
 enum State { CHASE, WINDUP, CHARGE }
 
@@ -31,6 +40,7 @@ var player: CharacterBody2D
 var touching_player: bool = false
 var dead: bool = false
 var _summon_timer: float = 3.5
+var _bullet_timer: float = 2.5
 
 var _can_damage_player: bool = true
 var _dying: bool = false
@@ -63,6 +73,7 @@ func _process(_delta: float) -> void:
 		return
 
 	if touching_player and _can_damage_player:
+		player_hit_sfx.play()
 		_can_damage_player = false
 		damage_player(contact_damage)
 		if hit_cooldown_timer:
@@ -91,6 +102,12 @@ func _physics_process(delta: float) -> void:
 			if _summon_timer <= 0.0:
 				_summon_timer = summon_interval
 				_summon_mice()
+
+			_bullet_timer -= delta
+			if _bullet_timer <= 0.0:
+				_bullet_timer = bullet_interval
+				_fire_big_bullet()
+
 			if player and is_instance_valid(player):
 				var to_player := player.global_position - global_position
 				look_at(player.global_position)
@@ -125,6 +142,27 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 
+func _fire_big_bullet() -> void:
+	if not big_bullet_scene or not player or not is_instance_valid(player):
+		return
+
+	var parent_node := get_tree().current_scene if get_tree().current_scene else get_parent()
+	var bullet := big_bullet_scene.instantiate() as Node2D
+	if not bullet:
+		return
+
+	parent_node.add_child(bullet)
+	bullet.global_position = global_position
+	bullet.scale = big_bullet_scale
+
+	var dir := (player.global_position - global_position).normalized()
+	bullet.rotation = dir.angle()
+	if "velocity" in bullet:
+		bullet.velocity = dir * big_bullet_speed
+	if "damage" in bullet:
+		bullet.damage = big_bullet_damage
+
+
 func take_damage(damage: float) -> void:
 	if dead or _dying:
 		return
@@ -138,6 +176,7 @@ func take_damage(damage: float) -> void:
 	await get_tree().create_timer(0.12).timeout
 	if is_instance_valid(self) and not _dying and state != State.WINDUP:
 		modulate = Color(1.8, 0.6, 0.4, 1.0) if state == State.CHARGE else Color.WHITE
+
 
 func _summon_mice() -> void:
 	if not mouse_scene or not get_tree().current_scene:
@@ -154,6 +193,7 @@ func _summon_mice() -> void:
 		get_tree().current_scene.add_child(mouse)
 		var angle := (TAU / float(to_spawn)) * float(i) + randf_range(-0.3, 0.3)
 		mouse.global_position = global_position + Vector2.RIGHT.rotated(angle) * 110.0
+
 
 func apply_knockback(force: Vector2) -> void:
 	knockback_velocity += force * knockback_resistance
