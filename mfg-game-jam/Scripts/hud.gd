@@ -31,6 +31,8 @@ signal combo_changed(combo_count: int, time_left: float)
 @onready var game_over_label: Label = get_node_or_null("GameOverPanel/Status Label")
 @onready var restart_button: Button = get_node_or_null("GameOverPanel/RestartButton")
 @onready var button_click: AudioStreamPlayer = $"../Button Click"
+@onready var game_over_sfx: AudioStreamPlayer = $"../Game Over SFX"
+@onready var victory_sfx: AudioStreamPlayer = $"../Victory SFX"
 
 var score: int = 0
 var high_score: int = 0
@@ -118,6 +120,7 @@ func complete_boss_victory() -> void:
 	_update_combo_label(false)
 	boss_won.emit()
 	_show_end_panel("RETROCOW DEFEATED!\nSCORE: %d | HIGH: %d" % [score, high_score])
+	victory_sfx.play()
 
 
 func _process(delta: float) -> void:
@@ -168,6 +171,7 @@ func _process(delta: float) -> void:
 			_update_combo_label(false)
 			timer_finished.emit()
 			_show_end_panel("60s SURVIVED!\nSCORE: %d | HIGH: %d" % [score, high_score])
+			victory_sfx.play()
 			return
 
 		if timer_label:
@@ -245,6 +249,8 @@ func _show_end_panel(status_text: String) -> void:
 	if game_over_background:
 		game_over_background.visible = true
 	get_tree().paused = true
+	if _is_dead:
+		game_over_sfx.play()
 
 
 func _position_combo_label() -> void:

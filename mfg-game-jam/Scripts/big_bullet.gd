@@ -5,6 +5,7 @@ extends Area2D
 @export var lifetime: float = 5.0
 
 var _has_hit: bool = false
+var speed = 2
 
 @onready var player_hit_sfx: AudioStreamPlayer = $"Player Hit SFX"
 
@@ -17,7 +18,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	position += velocity * delta
+	position += velocity * delta * speed
 
 
 func _on_body_entered(body: Node) -> void:

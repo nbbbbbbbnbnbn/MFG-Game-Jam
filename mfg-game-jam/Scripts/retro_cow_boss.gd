@@ -13,9 +13,9 @@ extends CharacterBody2D
 @export var big_bullet_damage: float = 25.0
 @export var big_bullet_scale: Vector2 = Vector2(2.8, 2.8)
 
-@export var speed: float = 420.0
-@export var charge_speed: float = 1150.0
-@export var max_health: float = 5000.0
+@export var speed: float = 1000.0
+@export var charge_speed: float = 1500.0
+@export var max_health: float = 2500.0
 @export var health: float = max_health
 @export var knockback_resistance: float = 0.25
 @export var knockback_friction: float = 1100.0
@@ -30,7 +30,10 @@ signal boss_defeated
 
 @onready var hitbox: Area2D = get_node_or_null("Hitbox")
 @onready var hit_cooldown_timer: Timer = get_node_or_null("Hitbox/Timer")
-@onready var player_hit_sfx: AudioStreamPlayer = $"Player Hit SFX"
+@onready var player_hit_sfx: AudioStreamPlayer = get_node_or_null("Player Hit SFX")
+@onready var big_bullet_fire_sfx: AudioStreamPlayer = get_node_or_null("Big Bullet Fire SFX")
+@onready var animations: AnimatedSprite2D = get_node_or_null("AnimatedSprite2D")
+@onready var boss_hit_sfx: AudioStreamPlayer = get_node_or_null("Boss Hit SFX")
 
 enum State { CHASE, WINDUP, CHARGE }
 
@@ -44,6 +47,8 @@ var _bullet_timer: float = 2.5
 
 var _can_damage_player: bool = true
 var _dying: bool = false
+var _is_shooting: bool = false
+var _shoot_anim_id: int = 0
 var _state_timer: float = 0.0
 var _charge_dir: Vector2 = Vector2.RIGHT
 var _base_scale: Vector2 = Vector2.ONE
@@ -55,6 +60,9 @@ func _ready() -> void:
 	_base_scale = scale
 	_state_timer = charge_interval
 	_refresh_player_ref()
+
+	if animations and not animations.animation_finished.is_connected(_on_animation_finished):
+		animations.animation_finished.connect(_on_animation_finished)
 
 	if hitbox:
 		if not hitbox.body_entered.is_connected(_on_hitbox_body_entered):
@@ -69,11 +77,18 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
+	if player:
+		if player.global_position.x < global_position.x and scale.x > 0:
+			global_scale.x = absf(scale.x) * -1
+		elif player.global_position.x >= global_position.x and scale.x < 0:
+			global_scale.x = abs(scale.x)
+
 	if dead or _dying:
 		return
 
 	if touching_player and _can_damage_player:
-		player_hit_sfx.play()
+		if player_hit_sfx:
+			player_hit_sfx.play()
 		_can_damage_player = false
 		damage_player(contact_damage)
 		if hit_cooldown_timer:
@@ -98,6 +113,9 @@ func _physics_process(delta: float) -> void:
 
 	match state:
 		State.CHASE:
+			if animations and not _is_shooting:
+				animations.play("Running")
+
 			_summon_timer -= delta
 			if _summon_timer <= 0.0:
 				_summon_timer = summon_interval
@@ -106,7 +124,7 @@ func _physics_process(delta: float) -> void:
 			_bullet_timer -= delta
 			if _bullet_timer <= 0.0:
 				_bullet_timer = bullet_interval
-				_fire_big_bullet()
+				_start_shooting()
 
 			if player and is_instance_valid(player):
 				var to_player := player.global_position - global_position
@@ -116,6 +134,7 @@ func _physics_process(delta: float) -> void:
 				velocity = knockback_velocity
 
 			if _state_timer <= 0.0 and player and is_instance_valid(player):
+				_is_shooting = false
 				state = State.WINDUP
 				_state_timer = charge_windup
 				_charge_dir = (player.global_position - global_position).normalized()
@@ -132,6 +151,8 @@ func _physics_process(delta: float) -> void:
 				modulate = Color(1.8, 0.6, 0.4, 1.0)
 
 		State.CHARGE:
+			if animations:
+				animations.play("Spin")
 			velocity = _charge_dir * charge_speed + knockback_velocity
 			if _state_timer <= 0.0:
 				state = State.CHASE
@@ -142,6 +163,31 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 
+func _start_shooting() -> void:
+	_shoot_anim_id += 1
+	var current_id := _shoot_anim_id
+	_is_shooting = true
+
+	if animations and animations.sprite_frames and animations.sprite_frames.has_animation("Shooting"):
+		animations.play("Shooting")
+
+	_fire_big_bullet()
+
+	await get_tree().create_timer(0.6).timeout
+	if is_instance_valid(self) and _shoot_anim_id == current_id and _is_shooting:
+		_is_shooting = false
+		if state == State.CHASE and animations and not _dying and not dead:
+			animations.play("Running")
+
+
+func _on_animation_finished() -> void:
+	if animations and animations.animation == "Shooting":
+		_shoot_anim_id += 1
+		_is_shooting = false
+		if state == State.CHASE and not _dying and not dead:
+			animations.play("Running")
+
+
 func _fire_big_bullet() -> void:
 	if not big_bullet_scene or not player or not is_instance_valid(player):
 		return
@@ -150,6 +196,8 @@ func _fire_big_bullet() -> void:
 	var bullet := big_bullet_scene.instantiate() as Node2D
 	if not bullet:
 		return
+		
+	big_bullet_fire_sfx.play()
 
 	parent_node.add_child(bullet)
 	bullet.global_position = global_position
@@ -168,6 +216,7 @@ func take_damage(damage: float) -> void:
 		return
 
 	health -= damage
+	boss_hit_sfx.play()
 	if health <= 0.0:
 		_die()
 		return
@@ -182,7 +231,6 @@ func _summon_mice() -> void:
 	if not mouse_scene or not get_tree().current_scene:
 		return
 
-	# Cap total mice so the colosseum doesn't get overwhelmed
 	var existing := get_tree().get_nodes_in_group("Enemy").size() - 1 # exclude boss
 	var to_spawn := mini(mice_per_summon, max_active_mice - existing)
 	if to_spawn <= 0:

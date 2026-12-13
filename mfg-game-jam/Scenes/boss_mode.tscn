@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=4 uid="uid://4ve3kvk88u6l"]
+[gd_scene load_steps=33 format=4 uid="uid://4ve3kvk88u6l"]
 
 [ext_resource type="PackedScene" uid="uid://cwd2g1j1vrdiw" path="res://Scenes/player.tscn" id="1_eio0q"]
 [ext_resource type="Script" uid="uid://c4l2ll8oka8bh" path="res://Scripts/boss_mode.gd" id="1_sm11x"]
@@ -9,11 +9,16 @@
 [ext_resource type="Script" uid="uid://doalthgej2o6b" path="res://Scripts/hud.gd" id="5_em61m"]
 [ext_resource type="Texture2D" uid="uid://0e5xpc03itf3" path="res://Assets/Return Button.png" id="5_tcm20"]
 [ext_resource type="Script" uid="uid://dcq04y7lqpp47" path="res://Scripts/boss_hp_bar.gd" id="6_em61m"]
-[ext_resource type="Texture2D" uid="uid://d251x2fo4srfv" path="res://Assets/MFG Jam RetroCow Boss.png" id="6_sm11x"]
 [ext_resource type="Texture2D" uid="uid://bincy8dxw5e28" path="res://Assets/Throne.png" id="10_er7nq"]
+[ext_resource type="Texture2D" uid="uid://c8yydpkpmishm" path="res://Assets/MFG Jam Rat King Idle.png" id="11_515j3"]
 [ext_resource type="Texture2D" uid="uid://demfo6dkk6tml" path="res://Assets/MFG Jam Mouse-Sheet.png" id="12_13vc6"]
 [ext_resource type="Script" uid="uid://bfo0eyer7ymqf" path="res://Scripts/background_mouses.gd" id="13_515j3"]
 [ext_resource type="AudioStream" uid="uid://cukbwgroiuw8q" path="res://SFX/button_click.wav" id="14_515j3"]
+[ext_resource type="AudioStream" uid="uid://d1trr3rbbg617" path="res://SFX/Boss Landing SFX.wav" id="15_ddcx8"]
+[ext_resource type="AudioStream" uid="uid://dhk8rxs6hpm7h" path="res://SFX/Boss Jump Up.mp3" id="16_6cnex"]
+[ext_resource type="AudioStream" uid="uid://cjje67iky7vu4" path="res://SFX/Boss Theme.wav" id="17_xats0"]
+[ext_resource type="AudioStream" uid="uid://bux6ioq3b2pgf" path="res://SFX/Game Over SFX.wav" id="18_2gu1x"]
+[ext_resource type="AudioStream" uid="uid://c4x350qxbh2l1" path="res://SFX/Victory SFX.wav" id="19_csud1"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_tcm20"]
 
@@ -26,6 +31,8 @@
 [sub_resource type="QuadMesh" id="QuadMesh_344ge"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_ynf5e"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_515j3"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_oe8hc"]
 texture = ExtResource("4_s052u")
@@ -241,6 +248,7 @@ text = "RAT KING HEALTH"
 
 [node name="BossHPBar" type="ProgressBar" parent="HUD/Rat King Health"]
 modulate = Color(1, 0, 0, 1)
+z_index = 1
 offset_left = 589.0
 offset_top = 897.0
 offset_right = 1176.0
@@ -249,6 +257,12 @@ scale = Vector2(1.3301672, 0.71425223)
 value = 100.0
 show_percentage = false
 script = ExtResource("6_em61m")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="HUD/Rat King Health"]
+modulate = Color(0.30876935, 0.30876938, 0.30876935, 0.45882353)
+position = Vector2(979.5, 960.5)
+scale = Vector2(779, 123.000015)
+mesh = SubResource("QuadMesh_515j3")
 
 [node name="RetroCowBoss" parent="." instance=ExtResource("4_eio0q")]
 position = Vector2(305, -1994)
@@ -273,8 +287,8 @@ texture = ExtResource("10_er7nq")
 
 [node name="ThroneBossProp" type="Sprite2D" parent="ColosseumBackground/Throne"]
 position = Vector2(0, -9607)
-scale = Vector2(3.0670342, 3.0670342)
-texture = ExtResource("6_sm11x")
+scale = Vector2(4.225371, 4.225371)
+texture = ExtResource("11_515j3")
 
 [node name="ThroneCameraTarget" type="Marker2D" parent="ColosseumBackground"]
 position = Vector2(0, -9600)
@@ -542,5 +556,20 @@ script = ExtResource("13_515j3")
 
 [node name="Button Click" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("14_515j3")
+
+[node name="Boss Slam" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("15_ddcx8")
+
+[node name="Boss Jump" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("16_6cnex")
+
+[node name="Boss Theme" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("17_xats0")
+
+[node name="Game Over SFX" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("18_2gu1x")
+
+[node name="Victory SFX" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("19_csud1")
 
 [connection signal="pressed" from="HUD/ReturnToTitleScreen" to="HUD" method="_on_return_to_title_screen_pressed"]

@@ -1,26 +1,30 @@
-[gd_scene load_steps=5 format=3 uid="uid://bs7uohptyvloh"]
+[gd_scene load_steps=8 format=3 uid="uid://bs7uohptyvloh"]
 
 [ext_resource type="Script" uid="uid://cwcqabxk1s2yf" path="res://Scripts/title_screen.gd" id="1_klylv"]
 [ext_resource type="Texture2D" uid="uid://vgsk3fwqcs77" path="res://Assets/MFG Jam Chains.png" id="2_p3fck"]
 [ext_resource type="AudioStream" uid="uid://cukbwgroiuw8q" path="res://SFX/button_click.wav" id="3_4gxqj"]
+[ext_resource type="AudioStream" uid="uid://pnw8eycit8bp" path="res://SFX/Title and Quick Play Theme.wav" id="4_twnyg"]
+[ext_resource type="Texture2D" uid="uid://bhlxpnrxyf62c" path="res://Assets/MFG Game Jam Title Screen.png" id="5_55kwv"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_4gxqj"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_12m1t"]
 
 [node name="Title Screen" type="CanvasLayer"]
 script = ExtResource("1_klylv")
 
 [node name="Play60Button" type="Button" parent="."]
-offset_left = 236.0
+offset_left = 310.0
 offset_top = 654.0
-offset_right = 333.0
+offset_right = 407.0
 offset_bottom = 685.0
 scale = Vector2(2.5896444, 2.5896444)
 text = "Quick Play"
 
 [node name="Boss Mode Button" type="Button" parent="."]
-offset_left = 236.0
+offset_left = 310.0
 offset_top = 804.0
-offset_right = 333.0
+offset_right = 407.0
 offset_bottom = 835.0
 scale = Vector2(2.5896444, 2.5896444)
 text = "Boss Mode"
@@ -34,20 +38,46 @@ mesh = SubResource("QuadMesh_4gxqj")
 texture = ExtResource("2_p3fck")
 
 [node name="HighScoreLabel" type="Label" parent="."]
-offset_left = 240.0
+offset_left = 314.0
 offset_top = 740.0
-offset_right = 280.0
+offset_right = 428.0
 offset_bottom = 763.0
 scale = Vector2(2.364, 2.364)
 text = "High Score 100"
 
 [node name="BossHighScoreLabel" type="Label" parent="."]
-offset_left = 240.00002
+offset_left = 314.0
 offset_top = 878.0
-offset_right = 354.0
+offset_right = 428.0
 offset_bottom = 901.0
 scale = Vector2(2.364, 2.364)
 text = "High Score 100"
 
 [node name="Button Click" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("3_4gxqj")
+
+[node name="BGM" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_twnyg")
+
+[node name="How to Play Label" type="Label" parent="."]
+offset_left = 328.0
+offset_top = 1009.0
+offset_right = 1149.0
+offset_bottom = 1032.0
+scale = Vector2(1.6364044, 1.6364044)
+text = "SHOOT/RECOIL: LEFT CLICK  •  GRAPPLE: E  •  SURVIVE 60S TO UNLOCK BOSS  •  MOVE AROUND BY SHOOTING"
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="."]
+z_index = -8
+position = Vector2(958.069, 541.25476)
+scale = Vector2(1943.862, -1107.4906)
+mesh = SubResource("QuadMesh_12m1t")
+texture = ExtResource("5_55kwv")
+
+[node name="Label" type="Label" parent="."]
+offset_left = 179.00006
+offset_top = 145.00002
+offset_right = 262.00006
+offset_bottom = 168.00002
+scale = Vector2(5.557631, 5.557631)
+text = "RECOIL+++"

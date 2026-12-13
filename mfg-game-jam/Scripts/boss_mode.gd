@@ -7,7 +7,7 @@ extends Node
 @export var throne_boss_prop_path: NodePath
 @export var pan_duration: float = 0.85
 @export var hold_on_throne: float = 0.45
-@export var land_offset_from_player: Vector2 = Vector2(700.0, 0.0)
+@export var land_offset_from_player: Vector2 = Vector2(1000.0, 0.0)
 
 signal intro_finished
 
@@ -17,8 +17,13 @@ signal intro_finished
 @onready var throne_target: Node2D = get_node_or_null(throne_target_path)
 @onready var throne_prop: Node2D = get_node_or_null(throne_boss_prop_path)
 @onready var rat_king_health: Node2D = $"HUD/Rat King Health"
+@onready var boss_land_sfx: AudioStreamPlayer = get_node_or_null("Boss Slam")
+@onready var boss_jump_sfx: AudioStreamPlayer = get_node_or_null("Boss Jump")
+@onready var bgm: AudioStreamPlayer = get_node_or_null("Boss Theme")
 
 func _ready() -> void:
+	if bgm and bgm.stream and not bgm.playing:
+		bgm.play()
 	if not player:
 		player = get_tree().get_first_node_in_group("Player") as Node2D
 	if not boss:
@@ -45,7 +50,6 @@ func _play_intro_sequence() -> void:
 		_start_fight()
 		return
 
-	# Pause player input during the 2-second intro pan
 	player.set_process(false)
 	player.set_physics_process(false)
 
@@ -53,14 +57,13 @@ func _play_intro_sequence() -> void:
 	camera.top_level = true
 	camera.global_position = original_pos
 
-	# 1. Pan camera up to the throne
 	var pan_up := create_tween()
 	pan_up.tween_property(camera, "global_position", throne_target.global_position, pan_duration).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	await pan_up.finished
 	await get_tree().create_timer(hold_on_throne).timeout
 
-	# 2. Boss leaps off-screen from the throne
 	if throne_prop:
+		boss_jump_sfx.play()
 		var leap := create_tween()
 		leap.set_parallel(true)
 		leap.tween_property(throne_prop, "global_position", throne_prop.global_position + Vector2(0.0, -450.0), 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
@@ -68,7 +71,6 @@ func _play_intro_sequence() -> void:
 		await leap.finished
 		throne_prop.visible = false
 
-	# 3. Pan camera back down to the player
 	var pan_down := create_tween()
 	pan_down.tween_property(camera, "global_position", player.global_position, pan_duration * 0.85).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 	await pan_down.finished
@@ -76,12 +78,12 @@ func _play_intro_sequence() -> void:
 	camera.top_level = false
 	camera.position = Vector2.ZERO
 
-	# 4. Boss slams down from above right in front of the player
 	var landing_pos := player.global_position + land_offset_from_player
 	boss.global_position = landing_pos + Vector2(0.0, -650.0)
 	boss.visible = true
 	rat_king_health.visible = true
 
+	boss_land_sfx.play()
 	var slam := create_tween()
 	slam.tween_property(boss, "global_position", landing_pos, 0.32).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	await slam.finished

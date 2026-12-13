@@ -1,10 +1,95 @@
-[gd_scene load_steps=8 format=3 uid="uid://dlmmyls2eae7v"]
+[gd_scene load_steps=22 format=3 uid="uid://dlmmyls2eae7v"]
 
 [ext_resource type="Script" uid="uid://i4851ue53lw3" path="res://Scripts/retro_cow_boss.gd" id="1_twvmn"]
 [ext_resource type="PackedScene" uid="uid://fk21pkeqmahf" path="res://Scenes/enemy.tscn" id="2_mrops"]
-[ext_resource type="Texture2D" uid="uid://d251x2fo4srfv" path="res://Assets/MFG Jam RetroCow Boss.png" id="2_twvmn"]
 [ext_resource type="PackedScene" uid="uid://cw1b0sov3ud1l" path="res://Scenes/big_bullet.tscn" id="3_5hb7n"]
+[ext_resource type="Texture2D" uid="uid://iu84toeu2vvd" path="res://Assets/MFG Jam Rat King Running Animation.png" id="4_3eapm"]
+[ext_resource type="Texture2D" uid="uid://l27b7j3hkx4c" path="res://Assets/MFG Jam Rat King Shooting Animation.png" id="4_21cra"]
 [ext_resource type="AudioStream" uid="uid://dpkyl0170dgwr" path="res://SFX/Player hit sfx.wav" id="5_21cra"]
+[ext_resource type="Texture2D" uid="uid://u5c8jv1lrdeg" path="res://Assets/MFG Jam Rat King Spin Animation.png" id="5_svchq"]
+[ext_resource type="AudioStream" uid="uid://7vsjr04kwreg" path="res://SFX/Big Bullet Firing SFX.wav" id="8_a78i5"]
+[ext_resource type="AudioStream" uid="uid://bjvdhy53gsuyn" path="res://SFX/Boss Hit SFX.mp3" id="9_lhbkv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h62vg"]
+atlas = ExtResource("4_3eapm")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eehkk"]
+atlas = ExtResource("4_3eapm")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wi24j"]
+atlas = ExtResource("4_3eapm")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vnssj"]
+atlas = ExtResource("4_3eapm")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3eapm"]
+atlas = ExtResource("4_21cra")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a78i5"]
+atlas = ExtResource("4_21cra")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lhbkv"]
+atlas = ExtResource("4_21cra")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gny5w"]
+atlas = ExtResource("5_svchq")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6sc3p"]
+atlas = ExtResource("5_svchq")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lhbkv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h62vg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eehkk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wi24j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vnssj")
+}],
+"loop": true,
+"name": &"Running",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3eapm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a78i5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lhbkv")
+}],
+"loop": false,
+"name": &"Shooting",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gny5w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6sc3p")
+}],
+"loop": true,
+"name": &"Spin",
+"speed": 5.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5hb7n"]
 
@@ -15,18 +100,18 @@ script = ExtResource("1_twvmn")
 mouse_scene = ExtResource("2_mrops")
 big_bullet_scene = ExtResource("3_5hb7n")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-texture = ExtResource("2_twvmn")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(1.4456275, 1.4456275)
+sprite_frames = SubResource("SpriteFrames_lhbkv")
+animation = &"Running"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, 17)
 scale = Vector2(6.035307, 6.035307)
 shape = SubResource("RectangleShape2D_5hb7n")
 
 [node name="Hitbox" type="Area2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
-position = Vector2(0, 17)
 scale = Vector2(6.332541, 6.332541)
 shape = SubResource("RectangleShape2D_twvmn")
 
@@ -34,6 +119,13 @@ shape = SubResource("RectangleShape2D_twvmn")
 
 [node name="Player Hit SFX" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("5_21cra")
+
+[node name="Big Bullet Fire SFX" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_a78i5")
+
+[node name="Boss Hit SFX" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_lhbkv")
+volume_db = 5.0
 
 [connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
 [connection signal="body_exited" from="Hitbox" to="." method="_on_hitbox_body_exited"]

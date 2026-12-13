@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bux6ioq3b2pgf"
+path="res://.godot/imported/Game Over SFX.wav-36cda5a6fd7a5b97b8ebae6c21490738.sample"
+
+[deps]
+
+source_file="res://SFX/Game Over SFX.wav"
+dest_files=["res://.godot/imported/Game Over SFX.wav-36cda5a6fd7a5b97b8ebae6c21490738.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

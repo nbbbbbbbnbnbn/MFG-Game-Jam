@@ -11,11 +11,15 @@ const HIGH_SCORE_PATH := "user://highscore.cfg"
 @onready var high_score_label: Label = get_node_or_null("HighScoreLabel")
 @onready var boss_high_score_label: Label = get_node_or_null("BossHighScoreLabel")
 @onready var button_click_sfx: AudioStreamPlayer = $"Button Click"
+@onready var bgm: AudioStreamPlayer = get_node_or_null("BGM")
 
 var boss_unlocked: bool = false
 
 
 func _ready() -> void:
+	if bgm and bgm.stream and not bgm.playing:
+		bgm.play()
+	
 	if quick_play_button and not quick_play_button.pressed.is_connected(_on_quick_play_pressed):
 		quick_play_button.pressed.connect(_on_quick_play_pressed)
 

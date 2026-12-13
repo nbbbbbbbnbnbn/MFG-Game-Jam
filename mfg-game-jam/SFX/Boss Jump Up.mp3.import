@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dhk8rxs6hpm7h"
+path="res://.godot/imported/Boss Jump Up.mp3-a0a0fdb7e40522f9c778f73d05ffa6c6.mp3str"
+
+[deps]
+
+source_file="res://SFX/Boss Jump Up.mp3"
+dest_files=["res://.godot/imported/Boss Jump Up.mp3-a0a0fdb7e40522f9c778f73d05ffa6c6.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
